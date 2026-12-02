@@ -51,7 +51,7 @@
     .nav-links a { text-decoration: none; color: #655d54; font-size: .91rem; font-weight: 650; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--hot-pink); text-decoration: underline; text-underline-offset: 5px; }
     main { overflow: clip; }
-    .hero { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 2.3rem; padding: clamp(2.5rem, 7vw, 6rem) 0 5rem; }
+    .hero { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; gap: 1.35rem; padding: clamp(2.5rem, 7vw, 6rem) 0 5rem; }
     .eyebrow { margin: 0 0 .8rem; color: var(--green); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 12ch; margin-bottom: 1.2rem; font-size: clamp(2.55rem, 5.3vw, 4.8rem); line-height: 1.16; letter-spacing: -.075em; }
@@ -99,11 +99,24 @@
     .plan-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 5px; background: #ae5369; font-size: 1rem; font-family: Georgia, serif; font-weight: 800; }
     .plan-panel h2 { margin-bottom: .35rem; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.05em; }
     .plan-panel p { margin: 0; color: #f0eee4; }
+    .planning-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem; }
+    .planning-step { min-height: 145px; padding: 1.15rem 1.2rem; border-top: 2px solid var(--green); background: var(--white); }
+    .planning-step:nth-child(2) { border-top-color: var(--hot-pink); }
+    .planning-step:nth-child(3) { border-top-color: var(--brown); }
+    .planning-step span { display: block; margin-bottom: .55rem; color: var(--hot-pink); font-size: .76rem; font-weight: 800; letter-spacing: .12em; }
+    .planning-step h3 { margin-bottom: .4rem; font-size: 1rem; }
+    .planning-step p { margin: 0; color: #665c53; font-size: .87rem; }
+    .vinyl-spin { transform-box: fill-box; transform-origin: center; animation: spin-disc 12s linear infinite; }
+    .music-note { transform-box: fill-box; transform-origin: center; opacity: 0; animation: note-rise 3.2s ease-out infinite; }
+    .music-note.note-two { animation-delay: 1.6s; }
+    .scene-motion.is-paused .vinyl-spin, .scene-motion.is-paused .music-note { animation-play-state: paused; }
     .site-footer { padding: 2.2rem 0 2.7rem; border-top: 1px solid rgba(72,107,88,.13); color: var(--muted); font-size: .87rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
     .footer-inner p { margin: 0; }
     .tiny-heart { color: var(--hot-pink); }
     @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+    @keyframes spin-disc { to { transform: rotate(360deg); } }
+    @keyframes note-rise { 0% { opacity: 0; transform: translateY(14px) rotate(-8deg); } 18% { opacity: .95; } 85% { opacity: .75; } 100% { opacity: 0; transform: translateY(-48px) rotate(8deg); } }
     .scene-motion.is-animating { animation: floaty 7s ease-in-out infinite; }
     .scene-motion.is-paused { animation-play-state: paused; }
     @media (max-width: 760px) {
@@ -123,11 +136,13 @@
       .taste-card { min-height: 0; }
       .record { min-height: auto; }
       .plan-panel { grid-template-columns: 1fr; }
+      .planning-flow { grid-template-columns: 1fr; }
+      .planning-step { min-height: 0; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      .scene-motion.is-animating { animation: none; }
+      .scene-motion.is-animating, .vinyl-spin, .music-note { animation: none; }
     }
   </style>
 </head>
@@ -154,7 +169,7 @@
       <div class="hero-copy-wrap">
         <p class="eyebrow">A LITTLE PLACE FOR MY LIKES</p>
         <h1 id="hero-title">좋아하는 것들로<br><span class="accent">채워가는</span> 나의 하루</h1>
-        <p class="hero-copy">음악을 듣고, 드라마를 보고, 며칠 뒤의 계획을 차근차근 세우는 시간을 좋아해요. 제가 좋아하는 세 가지를 모아 작은 페이지로 만들었어요.</p>
+        <p class="hero-copy">빈지노의 「목요일 밤」과 「Smoking Dreams」을 듣고, 범죄 스릴러의 다음 전개를 궁금해하고, 며칠 뒤의 일정을 미리 짜는 시간을 좋아해요. 음악으로 리듬을 타고, 드라마에 빠져들고, 계획을 세우며 마음을 정리하는 저의 취향을 담았어요.</p>
         <div class="identity" aria-label="소개">
           <span class="pill">이수정</span>
           <span class="pill">가톨릭대학교</span>
@@ -166,51 +181,70 @@
         <div class="scene-motion" id="sceneMotion">
           <div class="scene-frame">
             <svg class="scene-svg" viewBox="0 0 560 410" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
-              <title id="sceneTitle">음악, 드라마, 계획을 담은 그래픽 콜라주</title>
-              <desc id="sceneDesc">레코드와 각진 헤드폰, 범죄 스릴러 화면, 일정표를 에디토리얼 포스터처럼 배치했어요.</desc>
+              <title id="sceneTitle">돌아가는 레코드와 TV, 다이어리를 담은 취향 콜라주</title>
+              <desc id="sceneDesc">레코드가 천천히 회전하고 음표가 떠오릅니다. 각진 TV와 펼친 다이어리, 연필이 함께 놓여 있습니다.</desc>
               <defs>
-                <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b6d4a"/><stop offset="1" stop-color="#292c20"/></linearGradient>
+                <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#79805a"/><stop offset="1" stop-color="#25281e"/></linearGradient>
               </defs>
               <rect width="560" height="410" fill="#e9e2d8"/>
-              <rect x="360" width="200" height="410" fill="#515335"/>
-              <path d="M24 26h300" stroke="#c9bdad" stroke-width="1"/>
-              <text x="26" y="19" fill="#756b61" font-size="9" font-family="Arial,sans-serif" letter-spacing="2">SUJEONG'S PERSONAL INDEX / 01—03</text>
-              <text x="378" y="43" fill="#d58198" font-size="10" font-family="Arial,sans-serif" letter-spacing="2">OFF-DUTY NOTES</text>
-              <path d="M378 57h150" stroke="#a89c70" stroke-width="1" opacity=".7"/>
-              <text x="378" y="94" fill="#f3eee7" font-size="11" font-family="Arial,sans-serif" letter-spacing="1.5">01 / SOUND</text>
-              <text x="378" y="113" fill="#d8d1bd" font-size="10" font-family="Arial,sans-serif">HIP-HOP · INDIE</text>
-              <path d="M378 132h150" stroke="#a89c70" stroke-width="1" opacity=".55"/>
-              <text x="378" y="169" fill="#f3eee7" font-size="11" font-family="Arial,sans-serif" letter-spacing="1.5">02 / STORY</text>
-              <text x="378" y="188" fill="#d8d1bd" font-size="10" font-family="Arial,sans-serif">CRIME / THRILLER</text>
-              <path d="M378 207h150" stroke="#a89c70" stroke-width="1" opacity=".55"/>
-              <text x="378" y="244" fill="#f3eee7" font-size="11" font-family="Arial,sans-serif" letter-spacing="1.5">03 / PLAN</text>
-              <text x="378" y="263" fill="#d8d1bd" font-size="10" font-family="Arial,sans-serif">A FEW DAYS AHEAD</text>
-              <text x="378" y="367" fill="#d58198" font-size="9" font-family="Arial,sans-serif" letter-spacing="2">CATHOLIC UNIV. / 2026</text>
-              <circle cx="130" cy="166" r="82" fill="#503429"/>
-              <circle cx="130" cy="166" r="65" fill="none" stroke="#a89c70" stroke-width="1.5"/>
-              <circle cx="130" cy="166" r="47" fill="none" stroke="#a89c70" stroke-width="1" opacity=".7"/>
-              <circle cx="130" cy="166" r="12" fill="#ae5369"/>
-              <circle cx="130" cy="166" r="3" fill="#e9e2d8"/>
-              <path d="M83 136V118a47 47 0 0 1 94 0v18" fill="none" stroke="#302a25" stroke-width="7"/>
-              <path d="M81 132h13v34H81zM166 132h13v34h-13z" fill="#d58198"/>
-              <rect x="223" y="75" width="112" height="111" fill="#503429"/>
-              <rect x="230" y="82" width="98" height="97" fill="url(#screen)"/>
-              <path d="M230 157l23-28 15 16 18-35 19 23 23-18v64h-98z" fill="#303326"/>
-              <path d="M241 94h28M241 101h18" stroke="#d58198" stroke-width="2"/>
-              <path d="M276 135l10-10 8 6 13-18" fill="none" stroke="#a89c70" stroke-width="2"/>
-              <circle cx="307" cy="113" r="3" fill="#d58198"/>
-              <text x="223" y="201" fill="#756b61" font-size="8" font-family="Arial,sans-serif" letter-spacing="1.4">CASE / FOLLOW THE CLUES</text>
-              <path d="M35 273h137v101H35z" fill="#fcfaf6" stroke="#503429" stroke-width="1.5"/>
-              <path d="M172 273h152v101H172z" fill="#ded8c9" stroke="#503429" stroke-width="1.5"/>
-              <path d="M172 273v101" stroke="#ae5369" stroke-width="2"/>
-              <text x="49" y="292" fill="#503429" font-size="8" font-family="Arial,sans-serif" letter-spacing="1.3">WEEKEND / PLAN</text>
-              <path d="M49 302h106M49 320h106M49 338h106M49 356h106" stroke="#d5cec1" stroke-width="1"/>
-              <path d="M65 302v64M99 302v64M133 302v64" stroke="#d5cec1" stroke-width="1"/>
-              <path d="M185 292h121M185 311h121M185 330h121M185 349h121" stroke="#b7ad9c" stroke-width="1"/>
-              <path d="M194 303l4 4 7-8M194 322l4 4 7-8" fill="none" stroke="#ae5369" stroke-width="1.8"/>
-              <path d="M247 294l7 76" stroke="#515335" stroke-width="5"/>
-              <path d="M244 294h6M253 294h6" stroke="#d58198" stroke-width="2"/>
-              <text x="35" y="395" fill="#756b61" font-size="8" font-family="Arial,sans-serif" letter-spacing="1.3">SOUND / SCENE / SCHEDULE</text>
+              <rect x="385" width="175" height="410" fill="#515335"/>
+              <path d="M22 27h340" stroke="#c9bdad" stroke-width="1"/>
+              <text x="24" y="19" fill="#756b61" font-size="9" font-family="Arial,sans-serif" letter-spacing="2">SUJEONG'S PERSONAL INDEX / 01—03</text>
+              <text x="402" y="43" fill="#d58198" font-size="10" font-family="Arial,sans-serif" letter-spacing="2">OFF-DUTY NOTES</text>
+              <path d="M402 57h132" stroke="#a89c70" stroke-width="1" opacity=".7"/>
+              <text x="402" y="94" fill="#f3eee7" font-size="11" font-family="Arial,sans-serif" letter-spacing="1.5">01 / SOUND</text>
+              <text x="402" y="113" fill="#d8d1bd" font-size="10" font-family="Arial,sans-serif">BEENZINO · INDIE</text>
+              <path d="M402 132h132" stroke="#a89c70" stroke-width="1" opacity=".55"/>
+              <text x="402" y="169" fill="#f3eee7" font-size="11" font-family="Arial,sans-serif" letter-spacing="1.5">02 / STORY</text>
+              <text x="402" y="188" fill="#d8d1bd" font-size="10" font-family="Arial,sans-serif">CRIME / THRILLER</text>
+              <path d="M402 207h132" stroke="#a89c70" stroke-width="1" opacity=".55"/>
+              <text x="402" y="244" fill="#f3eee7" font-size="11" font-family="Arial,sans-serif" letter-spacing="1.5">03 / PLAN</text>
+              <text x="402" y="263" fill="#d8d1bd" font-size="10" font-family="Arial,sans-serif">EXAM / APPOINTMENT</text>
+              <text x="402" y="367" fill="#d58198" font-size="9" font-family="Arial,sans-serif" letter-spacing="2">CATHOLIC UNIV.</text>
+
+              <!-- Turntable and rotating vinyl -->
+              <rect x="28" y="55" width="198" height="174" fill="#503429"/>
+              <rect x="36" y="63" width="182" height="158" fill="#a89c70"/>
+              <g class="vinyl-spin">
+                <circle cx="123" cy="140" r="65" fill="#302a25"/>
+                <circle cx="123" cy="140" r="54" fill="none" stroke="#a89c70" stroke-width="1.2"/>
+                <circle cx="123" cy="140" r="43" fill="none" stroke="#a89c70" stroke-width=".8" opacity=".72"/>
+                <circle cx="123" cy="140" r="30" fill="none" stroke="#a89c70" stroke-width=".8" opacity=".6"/>
+                <circle cx="123" cy="140" r="11" fill="#ae5369"/>
+                <circle cx="123" cy="140" r="3" fill="#e9e2d8"/>
+              </g>
+              <path d="M188 79l-27 31 12 27" fill="none" stroke="#503429" stroke-width="4" stroke-linecap="square"/>
+              <circle cx="188" cy="79" r="6" fill="#ae5369"/>
+              <path d="M173 137l-5 8" stroke="#503429" stroke-width="3"/>
+              <text class="music-note note-one" x="205" y="100" fill="#ae5369" font-size="34" font-family="Georgia,serif">♪</text>
+              <text class="music-note note-two" x="211" y="145" fill="#515335" font-size="29" font-family="Georgia,serif">♫</text>
+              <text x="38" y="214" fill="#503429" font-size="8" font-family="Arial,sans-serif" letter-spacing="1.3">SIDE A / PLAY</text>
+
+              <!-- TV frame with a noir scene -->
+              <rect x="250" y="58" width="120" height="145" fill="#503429"/>
+              <rect x="258" y="66" width="104" height="119" fill="url(#screen)"/>
+              <path d="M258 157l18-25 14 13 17-37 18 25 18-16 19 20v48H258z" fill="#25281e"/>
+              <path d="M270 81h30M270 88h19" stroke="#d58198" stroke-width="2"/>
+              <path d="M296 139l12-13 9 7 15-22" fill="none" stroke="#a89c70" stroke-width="2"/>
+              <circle cx="332" cy="111" r="3" fill="#d58198"/>
+              <path d="M281 203h58l11 12h-80z" fill="#503429"/>
+              <text x="250" y="230" fill="#756b61" font-size="8" font-family="Arial,sans-serif" letter-spacing="1.2">NEXT SCENE / ?</text>
+
+              <!-- Open diary with pencil -->
+              <path d="M37 267h143v111H37z" fill="#fcfaf6" stroke="#503429" stroke-width="1.5"/>
+              <path d="M180 267h165v111H180z" fill="#ded8c9" stroke="#503429" stroke-width="1.5"/>
+              <path d="M180 267v111" stroke="#ae5369" stroke-width="2"/>
+              <text x="50" y="286" fill="#503429" font-size="8" font-family="Arial,sans-serif" letter-spacing="1.2">WEEK / PLAN</text>
+              <path d="M50 298h115M50 316h115M50 334h115M50 352h115" stroke="#d5cec1" stroke-width="1"/>
+              <path d="M70 298v68M105 298v68M140 298v68" stroke="#d5cec1" stroke-width="1"/>
+              <path d="M194 286h137M194 306h137M194 326h137M194 346h137" stroke="#b7ad9c" stroke-width="1"/>
+              <path d="M203 298l4 4 7-8M203 318l4 4 7-8M203 338l4 4 7-8" fill="none" stroke="#ae5369" stroke-width="1.8"/>
+              <g transform="rotate(26 359 321)">
+                <path d="M354 269h10v95h-10z" fill="#ae5369"/>
+                <path d="M354 364l5 15 5-15z" fill="#503429"/>
+                <path d="M354 279h10" stroke="#a89c70" stroke-width="3"/>
+              </g>
+              <text x="37" y="398" fill="#756b61" font-size="8" font-family="Arial,sans-serif" letter-spacing="1.3">LISTEN / WATCH / PLAN</text>
             </svg>
           </div>
           <p class="scene-caption">SOUND / STORY / SCHEDULE — 내가 좋아하는 세 가지</p>
@@ -225,36 +259,36 @@
         <p class="section-note">나를 기분 좋게 만드는 취향과 일상의 리듬을 모았어요.</p>
       </div>
       <div class="intro-panel">
-        <p class="intro-text">가톨릭대학교 회계학과에 다니고 있어요. 힙합이나 인디 음악 듣기, 범죄 스릴러 드라마 보기, 며칠 뒤의 계획을 세우기를 좋아해요. 좋아하는 것들을 천천히 모아 가는 중입니다.</p>
+        <p class="intro-text">안녕하세요, 가톨릭대학교 회계학과 이수정입니다. 저는 좋아하는 일에 몰입하고, 해야 할 일을 미리 정리해두는 시간을 좋아해요. 힙합과 인디를 즐겨 듣고, 특히 빈지노의 「목요일 밤」과 「Smoking Dreams」을 자주 떠올려요. 드라마는 범죄 스릴러를 좋아해요. 이야기가 흥미진진하게 흘러갈수록 다음에 어떤 일이 벌어질지 궁금해져서 한 장면씩 집중하게 돼요. 그리고 시험이 다가오면 3주 전부터 공부 계획을 세워 하나씩 수행하고, 약속이 있을 때도 이틀 전부터 준비와 이동 순서를 정해둬요. 음악, 이야기, 계획은 각기 다른 방식으로 제 일상에 재미와 안정감을 더해줘요.</p>
       </div>
     </section>
 
     <section class="shell section" id="likes" aria-labelledby="likes-title">
       <div class="section-heading">
         <div><p class="eyebrow">THINGS I LOVE</p><h2 id="likes-title">내가 좋아하는 세 가지</h2></div>
-        <p class="section-note">아주 특별하지 않아도, 나를 편안하게 해주는 것들이에요.</p>
+        <p class="section-note">리듬에 집중하고, 다음 이야기를 궁금해하고, 앞으로의 시간을 미리 정리해요.</p>
       </div>
       <div class="taste-grid">
         <article class="taste-card">
           <span class="taste-icon" aria-hidden="true">01 / SOUND</span>
           <h3>음악 듣기</h3>
-          <p>힙합과 인디를 즐겨 듣고, 특히 빈지노의 음악을 좋아해요. 리듬과 감각적인 분위기에 귀 기울이다 보면 음악에 집중하는 시간이 생겨요.</p>
+          <p>힙합과 인디를 즐겨 들어요. 빈지노의 「목요일 밤」과 「Smoking Dreams」은 특히 좋아하는 곡이에요.</p>
           <button class="detail-button" type="button" aria-expanded="false" aria-controls="detail-music">자세히 보기</button>
-          <div class="detail-panel" id="detail-music" hidden>힙합과 인디를 즐겨 듣고, 그중에서도 빈지노의 음악을 좋아해요. 빈지노의 리듬감 있는 랩과 세련된 사운드는 힙합의 매력을 느끼게 해주고, 인디 음악은 또 다른 결의 분위기를 들려줘요. 한 장르만 반복하기보다 두 장르를 오가며 듣는 재미가 있어요. 음악을 듣는 동안에는 잠깐 다른 생각을 내려놓고 나만의 리듬에 집중할 수 있어요.</div>
+          <div class="detail-panel" id="detail-music" hidden>힙합과 인디 음악은 서로 다른 분위기를 들려줘서 번갈아 듣는 재미가 있어요. 특히 빈지노의 「목요일 밤」과 「Smoking Dreams」을 좋아해요. 좋아하는 곡을 틀면 자연스럽게 리듬과 분위기에 집중하게 되고, 복잡했던 생각도 잠시 내려놓을 수 있어요. 음악을 듣는 시간은 바쁜 하루 중 나만의 템포를 되찾는 시간이에요.</div>
         </article>
         <article class="taste-card">
           <span class="taste-icon" aria-hidden="true">02 / STORY</span>
           <h3>드라마 보기</h3>
-          <p>《비밀의 숲》, 《보이스》, 《모범택시》처럼 사건을 따라가며 몰입할 수 있는 범죄 스릴러를 좋아해요.</p>
+          <p>《비밀의 숲》, 《보이스》, 《모범택시》처럼 흥미진진하고 다음 이야기가 궁금해지는 범죄 스릴러를 좋아해요.</p>
           <button class="detail-button" type="button" aria-expanded="false" aria-controls="detail-drama">자세히 보기</button>
-          <div class="detail-panel" id="detail-drama" hidden>《비밀의 숲》은 사건 뒤에 감춰진 진실과 인물들 사이의 관계를 따라가는 재미가 있고, 《보이스》는 소리와 긴박한 상황이 만들어내는 긴장감이 인상적이에요. 《모범택시》처럼 사건마다 새로운 이야기가 펼쳐지는 작품도 좋아해요. 단서를 함께 짚어보고 다음 전개를 예상하다 보면 한 편에 푹 빠져들게 돼요. 범죄 스릴러 특유의 몰입감과 이야기가 풀려가는 순간을 즐겨요.</div>
+          <div class="detail-panel" id="detail-drama" hidden>제가 범죄 스릴러를 좋아하는 가장 큰 이유는 이야기가 흥미진진하고 다음에 무슨 일이 생길지 궁금해지기 때문이에요. 《비밀의 숲》, 《보이스》, 《모범택시》처럼 사건이 진행될수록 새로운 단서와 상황이 이어지는 작품을 보면 다음 장면을 기다리게 돼요. 인물들의 말과 행동을 따라가며 결말을 예상해보는 것도 재미있어요. 한 편을 보기 시작하면 사건이 어떻게 풀릴지 알고 싶어 계속 몰입하게 돼요.</div>
         </article>
         <article class="taste-card">
           <span class="taste-icon" aria-hidden="true">03 / PLAN</span>
           <h3>계획 세우기</h3>
-          <p>편하게 누워 며칠 뒤에 할 일을 하나씩 정리해요. 구체적인 계획을 세우는 시간이 즐겁고 힐링이 돼요.</p>
+          <p>시험 3주 전부터 공부 계획을 짜서 하나씩 수행해요. 약속도 이틀 전부터 준비와 이동 순서를 정해둬요.</p>
           <button class="detail-button" type="button" aria-expanded="false" aria-controls="detail-planning">자세히 보기</button>
-          <div class="detail-panel" id="detail-planning" hidden>주말에 외출할 일이 있으면 며칠 전 밤, 침대에 누워 일정을 하나씩 그려봐요. 몇 시에 일어날지, 준비와 이동에 얼마나 걸릴지, 나가기 전에 챙길 건 무엇인지 순서대로 정리해요. 일정 사이에 쉴 시간까지 넣고 나면 막연했던 주말이 한눈에 들어와요. 계획을 다 세운 뒤에는 준비를 마친 듯 마음이 놓이고, 그 차분해지는 기분이 좋아요.</div>
+          <div class="detail-panel" id="detail-planning" hidden>시험이 있으면 3주 전부터 남은 날짜와 공부할 범위를 살펴 계획을 세워요. 해야 할 일을 날짜별로 나누고, 하루씩 수행하면서 완료한 항목을 확인해요. 계획이 눈에 보이면 무엇부터 시작할지 분명해지고, 하나씩 끝낼 때마다 마음이 놓여요. 약속이 있을 때도 이틀 전부터 준비 시간과 이동 경로, 약속 전후의 순서를 미리 정해둬요. 며칠 뒤의 하루를 머릿속으로 정확히 그려보는 과정이 즐겁고 힐링이 돼요.</div>
         </article>
       </div>
     </section>
@@ -262,19 +296,24 @@
     <section class="shell section record-section" id="records" aria-labelledby="records-title">
       <div class="section-heading">
         <div><p class="eyebrow">MY FAVORITE MOMENTS</p><h2 id="records-title">내가 좋아하는 순간들</h2></div>
-        <p class="section-note">나를 기분 좋게 만드는 세 가지 취향을 조금 더 들여다봤어요.</p>
+        <p class="section-note">좋아하는 곡과 이야기, 실제로 계획을 세우는 방식까지 기록했어요.</p>
       </div>
       <div class="record-grid">
-        <article class="record"><p class="record-label">빈지노와 힙합</p><p>빈지노의 음악을 중심으로 힙합을 듣고, 인디 음악으로 분위기를 바꾸기도 해요. 각 장르의 리듬과 색깔이 달라서 번갈아 듣는 재미가 있어요.</p></article>
-        <article class="record"><p class="record-label">사건을 따라가는 밤</p><p>《비밀의 숲》의 숨겨진 진실, 《보이스》의 긴박한 사건, 《모범택시》의 통쾌한 전개처럼 각기 다른 매력의 범죄 스릴러에 빠져들어요.</p></article>
-        <article class="record"><p class="record-label">머릿속으로 그리는 일정</p><p>침대에 누워 며칠 뒤의 시간을 순서대로 정리해요. 할 일을 언제 할지 정하고 여유 시간까지 계획하면 마음이 한결 편해져요.</p></article>
+        <article class="record"><p class="record-label">PLAY / 자주 찾는 곡</p><p>빈지노의 「목요일 밤」과 「Smoking Dreams」을 좋아해요. 힙합의 리듬과 인디 음악의 분위기를 오가며 듣는 것이 제 음악 취향이에요.</p></article>
+        <article class="record"><p class="record-label">WATCH / 다음 장면이 궁금한 이야기</p><p>《비밀의 숲》, 《보이스》, 《모범택시》 같은 범죄 스릴러를 좋아해요. 흥미진진한 사건이 이어지고 다음에 어떤 일이 벌어질지 궁금해져 드라마에 빠져들어요.</p></article>
+        <article class="record"><p class="record-label">PLAN / 미리 정리하는 시간</p><p>시험 3주 전에는 공부 계획을 세워 할 일을 하나씩 해나가요. 약속은 이틀 전부터 준비와 이동 순서를 정해두는 편이에요.</p></article>
       </div>
     </section>
 
     <section class="shell section" id="plan" aria-labelledby="plan-title">
       <div class="plan-panel">
         <span class="plan-icon" aria-hidden="true">03</span>
-        <div><p class="eyebrow" style="color:#dce7d9">MY PLANNING TIME</p><h2 id="plan-title">침대에 누워 완성하는 주말 일정</h2><p>주말 외출을 앞둔 밤이면 며칠 뒤의 하루를 머릿속으로 먼저 그려봐요. 일어날 시간부터 준비, 이동, 약속, 돌아온 뒤의 휴식까지 순서대로 정리하고, 빠뜨린 준비물이 없는지 다시 떠올려요. 계획을 하나씩 맞춰가다 보면 막연했던 일정이 또렷해지고, 다 정리한 뒤에는 마음이 놓여요. 정확하게 계획을 세우는 그 시간이 나에게는 즐겁고 편안한 힐링이에요.</p></div>
+        <div><p class="eyebrow" style="color:#dce7d9">MY PLANNING TIME</p><h2 id="plan-title">3주 전부터 세우고, 하루씩 해내는 계획</h2><p>시험 일정이 정해지면 저는 3주 전부터 계획을 세워요. 남은 기간과 공부할 내용을 먼저 확인하고, 범위를 날짜별로 나눈 뒤 하루마다 할 일을 적어요. 계획표를 만든 뒤에는 정해둔 일을 하나씩 수행하고, 끝낸 항목을 체크하면서 다음 할 일을 확인해요. 계획을 세우는 순간에는 막막함이 줄고, 실행한 일이 쌓일수록 뿌듯함이 생겨요. 약속이 있는 날도 이틀 전부터 준비와 이동에 필요한 시간, 약속 전후의 순서를 미리 정해둬요. 정확하게 계획을 짜고 차근차근 수행하는 과정 자체가 저에게는 즐겁고 편안한 힐링이에요.</p></div>
+      </div>
+      <div class="planning-flow" aria-label="수정의 계획 세우는 방식">
+        <article class="planning-step"><span>EXAM / 3 WEEKS BEFORE</span><h3>공부 범위 나누기</h3><p>시험 범위와 남은 기간을 확인해 날짜별로 할 일을 정해요.</p></article>
+        <article class="planning-step"><span>APPOINTMENT / 2 DAYS BEFORE</span><h3>준비와 이동 정리</h3><p>준비 시간과 이동 경로, 약속 전후의 순서를 미리 정해둬요.</p></article>
+        <article class="planning-step"><span>FOLLOW THROUGH</span><h3>정한 일을 수행하기</h3><p>계획한 일을 하나씩 해내고 완료한 항목을 확인해요.</p></article>
       </div>
     </section>
   </main>
