@@ -4,202 +4,1161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f2e9">
-<meta name="description" content="음악과 드라마, 계획 세우기를 좋아하는 이수정의 취향 포트폴리오">
-<title>이수정의 작은 취향 아카이브</title>
+<meta name="description" content="이수정의 취향과 일상을 담은 포트폴리오">
+<title>이수정의 아카이브</title>
+
 <style>
-:root{color-scheme:light;--paper:#f3eee7;--ink:#302a25;--muted:#756b61;--green:#515335;--green-dark:#3d4029;--brown:#503429;--pink:#ae5369;--white:#fcfaf6;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);line-height:1.7;word-break:keep-all}a{color:inherit}button{font:inherit}h1,h2,h3,p{margin-top:0}
-.shell{width:min(1080px,calc(100% - 40px));margin-inline:auto}.site-header{padding:25px 0}.nav-wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem}.brand{display:inline-flex;gap:.7rem;align-items:center;text-decoration:none;font-weight:800;letter-spacing:-.04em}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--green);color:#fff}.nav-links{display:flex;gap:clamp(.8rem,2vw,1.7rem);margin:0;padding:0;list-style:none}.nav-links a{text-decoration:none;color:#655d54;font-size:.91rem;font-weight:650}.nav-links a:hover{color:var(--pink)}main{overflow:clip}
-.hero{display:grid;grid-template-columns:.7fr 1.3fr;align-items:center;gap:1.35rem;padding:clamp(2.5rem,7vw,6rem) 0 5rem}.eyebrow{margin:0 0 .8rem;color:var(--green);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{max-width:12ch;margin-bottom:1.2rem;font-size:clamp(2.55rem,5.3vw,4.8rem);line-height:1.16;letter-spacing:-.075em}h1 .accent{color:var(--green)}.hero-copy{max-width:39rem;color:#665c53;font-size:1.05rem}.identity{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.5rem 0 1.8rem}.pill{padding:.4rem .78rem;border:1px solid #cfc6b7;border-radius:4px;color:var(--brown);font-size:.88rem;font-weight:700}.hero-link{display:inline-flex;gap:.55rem;padding:.78rem 1.05rem;border-radius:5px;background:var(--green);color:#fff;text-decoration:none;font-weight:750}.hero-link:hover{background:var(--brown)}
-.scene-motion{position:relative;width:100%;transform:translate3d(0,0,0) rotate(0);transform-origin:center;will-change:transform}.scene-frame{border:1px solid #d4cabe;background:var(--white);box-shadow:0 16px 35px #382e251a}.scene-svg{display:block;width:100%;height:auto}.scene-caption{margin:.8rem .1rem 0;color:var(--muted);font-size:.82rem}.motion-control{display:flex;justify-content:center;margin-top:.8rem}.motion-toggle,.reset-button{padding:.45rem .8rem;border:1px solid #cfc6b7;border-radius:4px;background:transparent;color:var(--brown);cursor:pointer;font-size:.82rem;font-weight:700}.motion-toggle:hover,.detail-button:hover{background:var(--green);color:#fff}
-.section{padding:4.4rem 0}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.65rem}.section-heading h2{margin:0;font-size:clamp(1.75rem,3.2vw,2.55rem);letter-spacing:-.06em;line-height:1.25}.section-note{max-width:27rem;margin:0;color:var(--muted);font-size:.93rem}.intro-panel{padding:clamp(1.5rem,4vw,2.6rem);border:1px solid #ded5c9;border-radius:10px;background:var(--white)}.intro-text{margin:0;color:#51483f;font-size:1.04rem}.profile-tags{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}.profile-tag{padding:1rem 1.15rem;border-top:2px solid var(--green);background:var(--white)}.profile-tag:nth-child(2){border-color:var(--pink)}.profile-tag:nth-child(3){border-color:var(--brown)}.profile-tag span{display:block;margin-bottom:.28rem;color:var(--muted);font-size:.7rem;font-weight:800;letter-spacing:.13em}
-.taste-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.taste-card{display:flex;flex-direction:column;min-height:265px;padding:1.45rem;border:1px solid #ded5c9;border-radius:9px;background:var(--white);box-shadow:0 7px 20px #382e250b}.taste-icon{margin-bottom:1.05rem;color:var(--green);font-family:Georgia,serif;font-size:.9rem;font-weight:700;letter-spacing:.1em}.taste-card:nth-child(1) .taste-icon{color:var(--pink)}.taste-card:nth-child(3) .taste-icon{color:var(--brown)}.taste-card h3{margin-bottom:.45rem;font-size:1.24rem}.taste-card p{margin-bottom:1.1rem;color:#70675e;font-size:.93rem}.detail-button{align-self:flex-start;margin-top:auto;padding:.42rem .7rem;border:1px solid #cfc6b7;border-radius:4px;background:transparent;color:var(--brown);cursor:pointer;font-size:.82rem;font-weight:750}.detail-panel{margin-top:.95rem;padding:.95rem 1rem;border-left:3px solid var(--pink);background:#f2eee8;color:#51483f;font-size:.9rem}.detail-panel[hidden]{display:none}
-.record-section{padding-top:2.5rem}.record-label{margin-bottom:.45rem;color:var(--pink);font-size:.8rem;font-weight:800;letter-spacing:.04em}.collection-block{margin-top:2.5rem}.collection-heading{margin-bottom:1rem}.collection-heading h3{margin:0;font-size:1.35rem}.collection-heading .eyebrow{margin-bottom:.25rem}.collection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}.collection-item{min-height:145px;padding:1.3rem 1.4rem;border:1px solid #ded5c9;background:var(--white)}.collection-item h4{margin:0 0 .35rem;font-size:1.12rem}.collection-item p{margin:0;color:#62594f;font-size:.9rem}
-.plan-panel{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.2rem;padding:clamp(1.5rem,4vw,2.3rem);border:1px solid var(--green);border-radius:9px;background:var(--green);color:#fffaf3}.plan-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:5px;background:var(--pink);font-family:Georgia,serif;font-weight:800}.plan-panel h2{margin-bottom:.35rem;font-size:clamp(1.45rem,3vw,2rem)}.plan-panel p{margin:0;color:#f0eee4}.plan-subheading{margin:2rem 0 .9rem;font-size:1.22rem}.planning-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1rem}.planning-step{min-height:145px;padding:1.15rem 1.2rem;border-top:2px solid var(--green);background:var(--white)}.planning-step:nth-child(2){border-color:var(--pink)}.planning-step:nth-child(3){border-color:var(--brown)}.planning-step span{display:block;margin-bottom:.55rem;color:var(--pink);font-size:.76rem;font-weight:800;letter-spacing:.12em}.planning-step h3{margin-bottom:.4rem;font-size:1rem}.planning-step p{margin:0;color:#665c53;font-size:.87rem}
-.checklist{margin-top:1.8rem;padding:clamp(1.3rem,3vw,2rem);border:1px solid #ded5c9;background:var(--white)}.checklist-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}.checklist-head h3{margin:0;font-size:1.2rem}.check-count{color:var(--pink);font-weight:800;font-variant-numeric:tabular-nums}.checklist-items{display:grid;grid-template-columns:repeat(2,1fr);gap:.2rem 1.5rem;padding:0;margin:0;list-style:none}.checklist-items label{display:flex;gap:.65rem;padding:.65rem 0;border-bottom:1px solid #eee8df;cursor:pointer;color:#51483f}.checklist-items input{width:1rem;height:1rem;margin-top:.32rem;accent-color:var(--green)}.checklist-items input:checked+span{color:#8b8278;text-decoration:line-through}
-.closing-panel{padding:clamp(2rem,5vw,3.5rem);border-left:4px solid var(--pink);background:var(--green-dark);color:var(--white)}.closing-panel .eyebrow,.closing-line{color:#e8a6b7}.closing-panel h2{margin-bottom:.9rem;font-size:clamp(1.8rem,4vw,3rem)}.closing-panel p{max-width:46rem;color:#ebe7dc}.closing-line{margin:1.7rem 0 0!important;font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.04em}.site-footer{padding:2.2rem 0 2.7rem;border-top:1px solid #486b581f;color:var(--muted);font-size:.87rem}.footer-inner{display:flex;justify-content:space-between;gap:1rem;align-items:center}.footer-inner p{margin:0}.tiny-heart{color:var(--pink)}
-@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -5px}}@keyframes spin-disc{to{transform:rotate(360deg)}}@keyframes note-rise{0%{opacity:0;transform:translateY(14px) rotate(-8deg)}18%{opacity:.95}85%{opacity:.75}100%{opacity:0;transform:translateY(-48px) rotate(8deg)}}.vinyl-spin{transform-box:fill-box;transform-origin:center;animation:spin-disc 12s linear infinite}.music-note{opacity:0;animation:note-rise 3.2s ease-out infinite}.music-note.note-two{animation-delay:1.6s}.scene-motion.is-animating{animation:floaty 7s ease-in-out infinite}.scene-motion.is-paused,.scene-motion.is-paused .vinyl-spin,.scene-motion.is-paused .music-note{animation-play-state:paused}
-@media(max-width:760px){.shell{width:min(100% - 32px,600px)}.site-header{padding:17px 0}.nav-wrap{align-items:flex-start;flex-direction:column;gap:.8rem}.nav-links{width:100%;gap:1rem;overflow-x:auto;padding:.15rem 0 .4rem}.nav-links a{white-space:nowrap;font-size:.84rem}.hero{grid-template-columns:1fr;gap:2rem;padding:3rem 0 3.4rem}.hero-art{order:2}.section{padding:3.2rem 0}.section-heading{align-items:flex-start;flex-direction:column}.taste-grid,.profile-tags,.collection-grid,.planning-flow,.checklist-items{grid-template-columns:1fr}.taste-card,.planning-step,.collection-item{min-height:0}.plan-panel{grid-template-columns:1fr}.collection-heading,.checklist-head{align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}.scene-motion.is-animating,.vinyl-spin,.music-note{animation:none}}
+:root {
+  color-scheme: light;
+  --paper: #f3eee7;
+  --ink: #302a25;
+  --muted: #756b61;
+  --green: #515335;
+  --green-dark: #3d4029;
+  --brown: #503429;
+  --pink: #ae5369;
+  --white: #fcfaf6;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+a { color: inherit; }
+button { font: inherit; }
+h1, h2, h3, p { margin-top: 0; }
+
+.shell {
+  width: min(1080px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 1rem;
+  z-index: 20;
+  padding: .7rem 1rem;
+  border-radius: 4px;
+  background: var(--green-dark);
+  color: white;
+}
+
+.skip-link:focus { top: 1rem; }
+
+.site-header { padding: 25px 0; }
+
+.nav-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  background: var(--green);
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 2vw, 1.7rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #655d54;
+  font-size: .91rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--pink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+main { overflow: clip; }
+
+.hero {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  align-items: center;
+  gap: 1.35rem;
+  padding: clamp(2.5rem, 7vw, 6rem) 0 5rem;
+}
+
+.eyebrow {
+  margin: 0 0 .8rem;
+  color: var(--green);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 12ch;
+  margin-bottom: 1.2rem;
+  font-size: clamp(2.55rem, 5.3vw, 4.8rem);
+  line-height: 1.16;
+  letter-spacing: -.075em;
+}
+
+h1 .accent { color: var(--green); }
+
+.hero-copy {
+  max-width: 39rem;
+  color: #665c53;
+  font-size: 1.05rem;
+}
+
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 1.5rem 0 1.8rem;
+}
+
+.pill {
+  padding: .4rem .78rem;
+  border: 1px solid #cfc6b7;
+  border-radius: 4px;
+  color: var(--brown);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .78rem 1.05rem;
+  border-radius: 5px;
+  background: var(--green);
+  color: white;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.hero-link:hover { background: var(--brown); }
+
+.hero-art { min-width: 0; }
+
+.scene-motion {
+  position: relative;
+  width: 100%;
+  transform: translate3d(0, 0, 0) rotate(0);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.scene-frame {
+  border: 1px solid #d4cabe;
+  background: var(--white);
+  box-shadow: 0 16px 35px rgba(56, 46, 37, .1);
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene-caption {
+  margin: .8rem .1rem 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.motion-control {
+  display: flex;
+  justify-content: center;
+  margin-top: .8rem;
+}
+
+.motion-toggle,
+.reset-button {
+  padding: .45rem .8rem;
+  border: 1px solid #cfc6b7;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--brown);
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.motion-toggle:hover,
+.detail-button:hover {
+  background: var(--green);
+  color: white;
+}
+
+.section { padding: 4.4rem 0; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.65rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  letter-spacing: -.06em;
+  line-height: 1.25;
+}
+
+.section-note {
+  max-width: 27rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+.intro-panel {
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  border: 1px solid #ded5c9;
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.intro-text {
+  margin: 0;
+  color: #51483f;
+  font-size: 1.02rem;
+}
+
+.profile-tags {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.profile-tag {
+  padding: 1rem 1.15rem;
+  border-top: 2px solid var(--green);
+  background: var(--white);
+}
+
+.profile-tag:nth-child(2) { border-color: var(--pink); }
+.profile-tag:nth-child(3) { border-color: var(--brown); }
+
+.profile-tag span {
+  display: block;
+  margin-bottom: .28rem;
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.taste-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.taste-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 265px;
+  padding: 1.45rem;
+  border: 1px solid #ded5c9;
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.taste-icon {
+  margin-bottom: 1.05rem;
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.taste-card:nth-child(1) .taste-icon { color: var(--pink); }
+.taste-card:nth-child(3) .taste-icon { color: var(--brown); }
+
+.taste-card h3 {
+  margin-bottom: .45rem;
+  font-size: 1.24rem;
+}
+
+.taste-card p {
+  margin-bottom: 1.1rem;
+  color: #70675e;
+  font-size: .93rem;
+}
+
+.detail-button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: .42rem .7rem;
+  border: 1px solid #cfc6b7;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--brown);
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 750;
+}
+
+.detail-panel {
+  margin-top: .95rem;
+  padding: .95rem 1rem;
+  border-left: 3px solid var(--pink);
+  background: #f2eee8;
+  color: #51483f;
+  font-size: .9rem;
+}
+
+.detail-panel[hidden] { display: none; }
+
+.record-section { padding-top: 2.5rem; }
+
+.collection-block { margin-top: 2.5rem; }
+
+.collection-heading { margin-bottom: 1rem; }
+
+.collection-heading .eyebrow { margin-bottom: .25rem; }
+
+.collection-heading h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .9rem;
+}
+
+.collection-item {
+  min-height: 145px;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid #ded5c9;
+  background: var(--white);
+}
+
+.record-label {
+  margin-bottom: .45rem;
+  color: var(--pink);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.collection-item h4 {
+  margin: 0 0 .35rem;
+  font-size: 1.12rem;
+}
+
+.collection-item p {
+  margin: 0;
+  color: #62594f;
+  font-size: .9rem;
+}
+
+.plan-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.2rem;
+  padding: clamp(1.5rem, 4vw, 2.3rem);
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--green);
+  color: #fffaf3;
+}
+
+.plan-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 5px;
+  background: var(--pink);
+  font-family: Georgia, serif;
+  font-weight: 800;
+}
+
+.plan-panel h2 {
+  margin-bottom: .35rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.plan-panel p {
+  margin: 0;
+  color: #f0eee4;
+}
+
+.plan-subheading {
+  margin: 2rem 0 .9rem;
+  font-size: 1.22rem;
+}
+
+.planning-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.planning-step {
+  min-height: 145px;
+  padding: 1.15rem 1.2rem;
+  border-top: 2px solid var(--green);
+  background: var(--white);
+}
+
+.planning-step:nth-child(2) { border-color: var(--pink); }
+.planning-step:nth-child(3) { border-color: var(--brown); }
+
+.planning-step span {
+  display: block;
+  margin-bottom: .55rem;
+  color: var(--pink);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.planning-step h3 {
+  margin-bottom: .4rem;
+  font-size: 1rem;
+}
+
+.planning-step p {
+  margin: 0;
+  color: #665c53;
+  font-size: .87rem;
+}
+
+.checklist {
+  margin-top: 1.8rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border: 1px solid #ded5c9;
+  background: var(--white);
+}
+
+.checklist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.checklist-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.check-count {
+  color: var(--pink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.checklist-items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .2rem 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.checklist-items label {
+  display: flex;
+  gap: .65rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid #eee8df;
+  cursor: pointer;
+  color: #51483f;
+}
+
+.checklist-items input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: .32rem;
+  accent-color: var(--green);
+}
+
+.checklist-items input:checked + span {
+  color: #8b8278;
+  text-decoration: line-through;
+}
+
+.closing-panel {
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-left: 4px solid var(--pink);
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+.closing-panel .eyebrow { color: #e8a6b7; }
+
+.closing-panel h2 {
+  margin-bottom: .9rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+.closing-panel p {
+  max-width: 46rem;
+  color: #ebe7dc;
+}
+
+.closing-line {
+  margin: 1.7rem 0 0 !important;
+  color: #e8a6b7 !important;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  letter-spacing: .04em;
+}
+
+.site-footer {
+  padding: 2.2rem 0 2.7rem;
+  border-top: 1px solid rgba(72, 107, 88, .13);
+  color: var(--muted);
+  font-size: .87rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.footer-inner p { margin: 0; }
+.tiny-heart { color: var(--pink); }
+
+@keyframes floaty {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+@keyframes spin-disc {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes note-rise {
+  0% { opacity: 0; transform: translateY(14px) rotate(-8deg); }
+  18% { opacity: .95; }
+  85% { opacity: .75; }
+  100% { opacity: 0; transform: translateY(-48px) rotate(8deg); }
+}
+
+.vinyl-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-disc 12s linear infinite;
+}
+
+.music-note {
+  opacity: 0;
+  animation: note-rise 3.2s ease-out infinite;
+}
+
+.music-note.note-two { animation-delay: 1.6s; }
+
+.scene-motion.is-animating { animation: floaty 7s ease-in-out infinite; }
+
+.scene-motion.is-paused,
+.scene-motion.is-paused .vinyl-spin,
+.scene-motion.is-paused .music-note {
+  animation-play-state: paused;
+}
+
+@media (max-width: 760px) {
+  .shell { width: min(100% - 32px, 600px); }
+  .site-header { padding: 17px 0; }
+
+  .nav-wrap {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .8rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: .15rem 0 .4rem;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+    font-size: .84rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 0 3.4rem;
+  }
+
+  .hero-art { order: 2; }
+  .section { padding: 3.2rem 0; }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .taste-grid,
+  .profile-tags,
+  .collection-grid,
+  .planning-flow,
+  .checklist-items {
+    grid-template-columns: 1fr;
+  }
+
+  .taste-card,
+  .planning-step,
+  .collection-item {
+    min-height: 0;
+  }
+
+  .plan-panel { grid-template-columns: 1fr; }
+
+  .checklist-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .scene-motion.is-animating,
+  .vinyl-spin,
+  .music-note {
+    animation: none;
+  }
+}
 </style>
 </head>
+
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header"><div class="shell nav-wrap">
-  <a class="brand" href="#top" aria-label="이수정의 작은 취향 아카이브 홈"><span class="brand-mark" aria-hidden="true">S.</span><span>작은 취향 아카이브</span></a>
-  <nav aria-label="주요 메뉴"><ul class="nav-links">
-    <li><a href="#about">소개</a></li><li><a href="#likes">좋아하는 것</a></li><li><a href="#records">취향 컬렉션</a></li><li><a href="#plan">계획 시간</a></li><li><a href="#closing">마무리</a></li>
-  </ul></nav>
-</div></header>
+
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="#top" aria-label="이수정의 작은 취향 아카이브 홈">
+      <span class="brand-mark" aria-hidden="true">S.</span>
+      <span>작은 취향 아카이브</span>
+    </a>
+
+    <nav aria-label="주요 메뉴">
+      <ul class="nav-links">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#likes">좋아하는 것</a></li>
+        <li><a href="#records">취향 컬렉션</a></li>
+        <li><a href="#plan">계획 시간</a></li>
+        <li><a href="#closing">마무리</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
 <main id="main">
-<section class="shell hero" id="top" aria-labelledby="hero-title">
-  <div class="hero-copy-wrap">
-    <p class="eyebrow">A LITTLE PLACE FOR MY LIKES</p>
-    <h1 id="hero-title">좋아하는 것들로<br><span class="accent">채워가는</span> 나의 하루</h1>
-    <p class="hero-copy">누구에게나 평범한 하루를 특별하게 만들어 주는 것들이 있다고 생각해요. 무심코 반복하는 행동부터 시간을 잊을 만큼 몰입하는 취미까지, 작은 취향들이 모여 지금의 저를 만들어 가고 있어요. 이곳은 제가 좋아하는 것들과 일상을 보내는 방식, 그 속에서 발견한 저만의 즐거움을 기록하는 공간이에요.</p>
-    <div class="identity" aria-label="소개"><span class="pill">이수정</span><span class="pill">가톨릭대학교</span><span class="pill">회계학과</span></div>
-    <a class="hero-link" href="#likes">내 취향 구경하기 <span aria-hidden="true">↓</span></a>
-  </div>
-
-  <div class="hero-art">
-    <div class="scene-motion" id="sceneMotion">
-      <div class="scene-frame">
-        <svg class="scene-svg" viewBox="0 0 560 410" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
-          <title id="sceneTitle">돌아가는 레코드와 TV, 다이어리를 담은 취향 콜라주</title>
-          <desc id="sceneDesc">레코드가 천천히 회전하고 음표가 떠오릅니다. 각진 TV와 펼친 다이어리, 연필이 함께 놓여 있습니다.</desc>
-          <defs><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#79805a"/><stop offset="1" stop-color="#25281e"/></linearGradient></defs>
-          <rect width="560" height="410" fill="#e9e2d8"/><rect x="385" width="175" height="410" fill="#515335"/>
-          <path d="M22 27h340" stroke="#c9bdad"/><text x="24" y="19" fill="#756b61" font-size="9" font-family="Arial" letter-spacing="2">SUJEONG'S PERSONAL INDEX / 01—03</text>
-          <text x="402" y="43" fill="#d58198" font-size="10" font-family="Arial" letter-spacing="2">OFF-DUTY NOTES</text><path d="M402 57h132" stroke="#a89c70"/>
-          <text x="402" y="94" fill="#f3eee7" font-size="11" font-family="Arial" letter-spacing="1.5">01 / SOUND</text><text x="402" y="113" fill="#d8d1bd" font-size="10" font-family="Arial">BEENZINO · INDIE</text><path d="M402 132h132" stroke="#a89c70"/>
-          <text x="402" y="169" fill="#f3eee7" font-size="11" font-family="Arial" letter-spacing="1.5">02 / STORY</text><text x="402" y="188" fill="#d8d1bd" font-size="10" font-family="Arial">CRIME / THRILLER</text><path d="M402 207h132" stroke="#a89c70"/>
-          <text x="402" y="244" fill="#f3eee7" font-size="11" font-family="Arial" letter-spacing="1.5">03 / PLAN</text><text x="402" y="263" fill="#d8d1bd" font-size="10" font-family="Arial">EXAM / APPOINTMENT</text><text x="402" y="367" fill="#d58198" font-size="9" font-family="Arial" letter-spacing="2">CATHOLIC UNIV.</text>
-          <rect x="28" y="55" width="198" height="174" fill="#503429"/><rect x="36" y="63" width="182" height="158" fill="#a89c70"/>
-          <g class="vinyl-spin"><circle cx="123" cy="140" r="65" fill="#302a25"/><circle cx="123" cy="140" r="54" fill="none" stroke="#a89c70" stroke-width="1.2"/><circle cx="123" cy="140" r="43" fill="none" stroke="#a89c70" opacity=".72"/><circle cx="123" cy="140" r="30" fill="none" stroke="#a89c70" opacity=".6"/><circle cx="123" cy="140" r="11" fill="#ae5369"/><circle cx="123" cy="140" r="3" fill="#e9e2d8"/></g>
-          <path d="M188 79l-27 31 12 27" fill="none" stroke="#503429" stroke-width="4"/><circle cx="188" cy="79" r="6" fill="#ae5369"/><path d="M173 137l-5 8" stroke="#503429" stroke-width="3"/>
-          <text class="music-note note-one" x="205" y="100" fill="#ae5369" font-size="34" font-family="Georgia">♪</text><text class="music-note note-two" x="211" y="145" fill="#515335" font-size="29" font-family="Georgia">♫</text><text x="38" y="214" fill="#503429" font-size="8" font-family="Arial">SIDE A / PLAY</text>
-          <rect x="250" y="58" width="120" height="145" fill="#503429"/><rect x="258" y="66" width="104" height="119" fill="url(#screen)"/><path d="M258 157l18-25 14 13 17-37 18 25 18-16 19 20v48H258z" fill="#25281e"/><path d="M270 81h30M270 88h19" stroke="#d58198" stroke-width="2"/><path d="M296 139l12-13 9 7 15-22" fill="none" stroke="#a89c70" stroke-width="2"/><circle cx="332" cy="111" r="3" fill="#d58198"/><path d="M281 203h58l11 12h-80z" fill="#503429"/><text x="250" y="230" fill="#756b61" font-size="8" font-family="Arial">NEXT SCENE / ?</text>
-          <path d="M37 267h143v111H37z" fill="#fcfaf6" stroke="#503429"/><path d="M180 267h165v111H180z" fill="#ded8c9" stroke="#503429"/><path d="M180 267v111" stroke="#ae5369" stroke-width="2"/><text x="50" y="286" fill="#503429" font-size="8" font-family="Arial">WEEK / PLAN</text>
-          <path d="M50 298h115M50 316h115M50 334h115M50 352h115M70 298v68M105 298v68M140 298v68" stroke="#d5cec1"/><path d="M194 286h137M194 306h137M194 326h137M194 346h137" stroke="#b7ad9c"/><path d="M203 298l4 4 7-8M203 318l4 4 7-8M203 338l4 4 7-8" fill="none" stroke="#ae5369" stroke-width="1.8"/>
-          <g transform="rotate(26 359 321)"><path d="M354 269h10v95h-10z" fill="#ae5369"/><path d="M354 364l5 15 5-15z" fill="#503429"/><path d="M354 279h10" stroke="#a89c70" stroke-width="3"/></g>
-          <text x="37" y="398" fill="#756b61" font-size="8" font-family="Arial">LISTEN / WATCH / PLAN</text>
-        </svg>
+  <section class="shell hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy-wrap">
+      <p class="eyebrow">A LITTLE PLACE FOR MY LIKES</p>
+      <h1 id="hero-title">좋아하는 것들로<br><span class="accent">채워가는</span> 나의 하루</h1>
+      <p class="hero-copy">
+        누구에게나 평범한 하루를 특별하게 만들어 주는 것들이 있다고 생각해요.
+        무심코 반복하는 행동부터 시간을 잊을 만큼 몰입하는 취미까지,
+        작은 취향들이 모여 지금의 저를 만들어 가고 있어요.
+        이곳은 제가 좋아하는 것들과 일상을 보내는 방식,
+        그 속에서 발견한 저만의 즐거움을 기록하는 공간이에요.
+      </p>
+      <div class="identity" aria-label="소개">
+        <span class="pill">이수정</span>
+        <span class="pill">가톨릭대학교</span>
+        <span class="pill">회계학과</span>
       </div>
-      <p class="scene-caption">SOUND / STORY / SCHEDULE — 내가 좋아하는 세 가지</p>
+      <a class="hero-link" href="#likes">내 취향 구경하기 <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="motion-control"><button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">움직임 멈추기</button></div>
-  </div>
-</section>
 
-<section class="shell section" id="about" aria-labelledby="about-title">
-  <div class="section-heading"><div><p class="eyebrow">ABOUT ME</p><h2 id="about-title">안녕하세요, 이수정입니다</h2></div><p class="section-note">나를 기분 좋게 만드는 취향과 일상의 리듬을 모았어요.</p></div>
-  <div class="intro-panel"><p class="intro-text">저는 관심이 생긴 일에는 깊이 몰입하고, 궁금한 것이 생기면 충분히 이해할 때까지 알아가는 편이에요. 무언가를 시작하기 전에는 전체 흐름을 먼저 살펴보고, 제 기준에 맞게 차근차근 정리해요.<br><br>결과도 중요하지만 그곳에 도달하는 과정에서 느끼는 성취감도 소중하게 생각해요. 어제보다 조금 나아졌다고 느끼거나 스스로 정한 목표를 이루었을 때 큰 만족감을 얻어요. 바쁜 날에도 집중하는 시간과 편안히 쉬는 시간 사이에서 균형을 찾으며, 제가 좋아하는 것들을 즐길 여유를 지키고 싶어요.</p></div>
-  <div class="profile-tags" aria-label="나를 설명하는 세 가지"><div class="profile-tag"><span>PERSONALITY</span><strong>몰입하는 사람</strong></div><div class="profile-tag"><span>LIFESTYLE</span><strong>계획적인 일상</strong></div><div class="profile-tag"><span>VALUE</span><strong>성장과 성취감</strong></div></div>
-</section>
+    <div class="hero-art">
+      <div class="scene-motion" id="sceneMotion">
+        <div class="scene-frame">
+          <svg class="scene-svg" viewBox="0 0 560 410" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
+            <title id="sceneTitle">레코드와 TV, 다이어리를 담은 취향 그림</title>
+            <desc id="sceneDesc">레코드가 회전하고 음표가 떠오릅니다. TV와 다이어리, 연필이 함께 있습니다.</desc>
+            <defs>
+              <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#79805a"/>
+                <stop offset="1" stop-color="#25281e"/>
+              </linearGradient>
+            </defs>
 
-<section class="shell section" id="likes" aria-labelledby="likes-title">
-  <div class="section-heading"><div><p class="eyebrow">THINGS I LOVE</p><h2 id="likes-title">내가 좋아하는 세 가지</h2></div><p class="section-note">리듬에 집중하고, 다음 이야기를 궁금해하고, 앞으로의 시간을 미리 정리해요.</p></div>
-  <div class="taste-grid">
-    <article class="taste-card"><span class="taste-icon">01 / SOUND</span><h3>음악 듣기</h3><p>힙합의 리듬과 인디 음악의 섬세한 분위기를 오가며 들어요. 음악은 하루의 감정을 정리하고 제 리듬을 찾게 해줘요.</p><button class="detail-button" aria-expanded="false" aria-controls="detail-music" type="button">자세히 보기</button><div class="detail-panel" id="detail-music" hidden>힙합은 리듬과 자유로운 표현이 인상적이고, 인디 음악은 편안하면서도 섬세한 분위기가 좋아요. 특히 빈지노의 「목요일 밤」과 「Smoking Dreams」을 즐겨 들어요. 음악을 들을 때는 멜로디뿐 아니라 가사와 곡 전체의 분위기에도 귀를 기울이는 편이에요. 같은 곡도 그날의 기분에 따라 다르게 다가오는 점이 매력적이에요. 음악을 듣는 시간은 복잡한 생각을 잠시 내려놓고 바쁜 하루 중 나만의 리듬을 찾는 순간이에요.</div></article>
-    <article class="taste-card"><span class="taste-icon">02 / STORY</span><h3>드라마 보기</h3><p>사건의 단서를 따라가며 긴장감이 쌓이고, 다음 전개를 궁금하게 만드는 범죄 스릴러에 몰입해요.</p><button class="detail-button" aria-expanded="false" aria-controls="detail-drama" type="button">자세히 보기</button><div class="detail-panel" id="detail-drama" hidden>범죄 스릴러는 사건이 흥미진진하게 펼쳐지고, 다음에 무슨 일이 일어날지 궁금하게 만드는 힘이 있어요. 단서가 하나씩 등장할 때마다 앞 장면을 다시 떠올리며 제 나름대로 흐름을 추측하는 것도 재미있어요. 이야기가 예상과 다르게 흘러가면 더 집중하게 되고, 사건이 어떻게 풀릴지 궁금해 다음 회차를 기다리게 돼요. 작품 속 긴장감과 몰입감이 제가 이 장르를 좋아하는 이유예요.</div></article>
-    <article class="taste-card"><span class="taste-icon">03 / PLAN</span><h3>계획 세우기</h3><p>시험은 3주 전부터 준비하고, 약속은 이틀 전부터 준비와 이동 순서를 그려봐요.</p><button class="detail-button" aria-expanded="false" aria-controls="detail-planning" type="button">자세히 보기</button><div class="detail-panel" id="detail-planning" hidden>시험이 있으면 3주 전부터 남은 날짜와 공부할 범위를 살펴 계획을 세워요. 해야 할 일을 날짜별로 나누고, 하루씩 수행하면서 완료한 항목을 확인해요. 계획이 눈에 보이면 무엇부터 시작할지 분명해지고, 하나씩 끝낼 때마다 마음이 놓여요. 약속이 있을 때도 이틀 전부터 준비 시간과 이동 경로, 약속 전후의 순서를 미리 정해둬요. 며칠 뒤의 하루를 머릿속으로 정확히 그려보는 과정이 즐겁고 힐링이 돼요.</div></article>
-  </div>
-</section>
+            <rect width="560" height="410" fill="#e9e2d8"/>
+            <rect x="385" width="175" height="410" fill="#515335"/>
+            <path d="M22 27h340" stroke="#c9bdad"/>
+            <text x="24" y="19" fill="#756b61" font-size="9" font-family="Arial" letter-spacing="2">SUJEONG'S PERSONAL INDEX / 01—03</text>
+            <text x="402" y="43" fill="#d58198" font-size="10" font-family="Arial" letter-spacing="2">OFF-DUTY NOTES</text>
+            <path d="M402 57h132" stroke="#a89c70"/>
+            <text x="402" y="94" fill="#f3eee7" font-size="11" font-family="Arial" letter-spacing="1.5">01 / SOUND</text>
+            <text x="402" y="113" fill="#d8d1bd" font-size="10" font-family="Arial">BEENZINO · INDIE</text>
+            <path d="M402 132h132" stroke="#a89c70"/>
+            <text x="402" y="169" fill="#f3eee7" font-size="11" font-family="Arial" letter-spacing="1.5">02 / STORY</text>
+            <text x="402" y="188" fill="#d8d1bd" font-size="10" font-family="Arial">CRIME / THRILLER</text>
+            <path d="M402 207h132" stroke="#a89c70"/>
+            <text x="402" y="244" fill="#f3eee7" font-size="11" font-family="Arial" letter-spacing="1.5">03 / PLAN</text>
+            <text x="402" y="263" fill="#d8d1bd" font-size="10" font-family="Arial">EXAM / APPOINTMENT</text>
+            <text x="402" y="367" fill="#d58198" font-size="9" font-family="Arial" letter-spacing="2">CATHOLIC UNIV.</text>
 
-<section class="shell section record-section" id="records" aria-labelledby="records-title">
-  <div class="section-heading"><div><p class="eyebrow">MY TASTE COLLECTION</p><h2 id="records-title">좋아하는 작품을 모아두는 곳</h2></div><p class="section-note">좋아하는 것의 이름과 그 안에서 발견한 매력을 한곳에 정리했어요.</p></div>
-  <div class="collection-block"><div class="collection-heading"><p class="eyebrow">MY PLAYLIST</p><h3>나의 하루에 함께하는 음악</h3></div><div class="collection-grid">
-    <article class="collection-item"><p class="record-label">BEENZINO · HIP-HOP</p><h4>「목요일 밤」</h4><p>편안하고 자연스러운 리듬이 매력적이라 여유롭게 음악을 즐기고 싶을 때 찾게 돼요.</p></article>
-    <article class="collection-item"><p class="record-label">BEENZINO · HIP-HOP</p><h4>「Smoking Dreams」</h4><p>곡이 가진 독특한 분위기와 리듬에 집중하게 돼요. 들을 때마다 나만의 감상에 잠길 수 있어요.</p></article>
-  </div></div>
-  <div class="collection-block"><div class="collection-heading"><p class="eyebrow">MY WATCHLIST</p><h3>기억에 남는 이야기들</h3></div><div class="collection-grid">
-    <article class="collection-item"><p class="record-label">CRIME THRILLER</p><h4>《비밀의 숲》</h4><p>복잡하게 얽힌 사건과 치밀한 이야기 구성을 따라가는 재미가 있어요.</p></article>
-    <article class="collection-item"><p class="record-label">CRIME THRILLER</p><h4>《보이스》</h4><p>긴박한 상황과 예측하기 어려운 사건의 전개가 긴장감을 높여줘요.</p></article>
-    <article class="collection-item"><p class="record-label">CRIME THRILLER</p><h4>《모범택시》</h4><p>사건을 하나씩 해결해 나가는 과정에서 통쾌함을 느낄 수 있어요.</p></article>
-  </div></div>
-</section>
+            <rect x="28" y="55" width="198" height="174" fill="#503429"/>
+            <rect x="36" y="63" width="182" height="158" fill="#a89c70"/>
+            <g class="vinyl-spin">
+              <circle cx="123" cy="140" r="65" fill="#302a25"/>
+              <circle cx="123" cy="140" r="54" fill="none" stroke="#a89c70" stroke-width="1.2"/>
+              <circle cx="123" cy="140" r="43" fill="none" stroke="#a89c70" opacity=".72"/>
+              <circle cx="123" cy="140" r="30" fill="none" stroke="#a89c70" opacity=".6"/>
+              <circle cx="123" cy="140" r="11" fill="#ae5369"/>
+              <circle cx="123" cy="140" r="3" fill="#e9e2d8"/>
+            </g>
+            <path d="M188 79l-27 31 12 27" fill="none" stroke="#503429" stroke-width="4"/>
+            <circle cx="188" cy="79" r="6" fill="#ae5369"/>
+            <path d="M173 137l-5 8" stroke="#503429" stroke-width="3"/>
+            <text class="music-note note-one" x="205" y="100" fill="#ae5369" font-size="34" font-family="Georgia">♪</text>
+            <text class="music-note note-two" x="211" y="145" fill="#515335" font-size="29" font-family="Georgia">♫</text>
+            <text x="38" y="214" fill="#503429" font-size="8" font-family="Arial">SIDE A / PLAY</text>
 
-<section class="shell section" id="plan" aria-labelledby="plan-title">
-  <div class="plan-panel"><span class="plan-icon">03</span><div><p class="eyebrow" style="color:#dce7d9">MY PLANNING TIME</p><h2 id="plan-title">막연한 목표를 구체적인 하루로</h2><p>중요한 일정이 생기면 결과에 도달하기까지 어떤 과정이 필요한지 먼저 생각해요. 시험을 준비할 때는 3주 전부터 공부 범위와 남은 기간을 확인하고, 하루 단위로 학습량을 나눠요. 약속이 있을 때도 이틀 전부터 준비 시간과 이동 경로, 약속 전후의 일정을 정리하며 하루의 흐름을 그려봐요. 이렇게 준비하면 예상하지 못한 상황에 대한 부담이 줄고 해야 할 일에 집중하기 쉬워져요. 계획은 미래를 완벽하게 통제하는 일이 아니라 앞으로의 시간을 편안하게 맞이하기 위한 준비예요. 계획을 세우는 과정 자체가 즐겁고 마음을 쉬게 해주는 힐링 시간이기도 해요.</p></div></div>
-  <h3 class="plan-subheading">HOW I PLAN — 나의 시험 준비 과정</h3>
-  <div class="planning-flow">
-    <article class="planning-step"><span>D-21 / 시작</span><h3>전체 흐름 파악</h3><p>시험 일정과 과목별 범위를 확인하고 공부할 내용을 정리해요.</p></article>
-    <article class="planning-step"><span>D-14 / 학습</span><h3>개념 정리하기</h3><p>과목별 핵심 내용을 정리하고 이해가 부족한 부분을 표시해요.</p></article>
-    <article class="planning-step"><span>D-7 / 점검</span><h3>문제 풀이와 복습</h3><p>배운 내용을 문제에 적용하고 틀리거나 헷갈린 부분을 다시 봐요.</p></article>
-    <article class="planning-step"><span>D-1 / 마무리</span><h3>핵심 내용 확인</h3><p>새로운 내용을 늘리기보다 정리해둔 개념을 차분히 점검해요.</p></article>
-  </div>
-  <section class="checklist" aria-labelledby="checklist-title">
-    <div class="checklist-head"><div><p class="eyebrow">MY DAILY CHECKLIST</p><h3 id="checklist-title">오늘의 계획 <span class="check-count" id="checkCount" aria-live="polite">0 / 5 완료</span></h3></div><button class="reset-button" id="resetChecklist" type="button">초기화</button></div>
-    <ul class="checklist-items">
-      <li><label><input type="checkbox"><span>오늘 해야 할 일 정리하기</span></label></li>
-      <li><label><input type="checkbox"><span>중요한 일부터 우선순위 정하기</span></label></li>
-      <li><label><input type="checkbox"><span>계획한 공부 분량 수행하기</span></label></li>
-      <li><label><input type="checkbox"><span>완료한 항목 확인하기</span></label></li>
-      <li><label><input type="checkbox"><span>내일의 일정 미리 정리하기</span></label></li>
-    </ul>
-    <p class="section-note" style="margin-top:1rem">작은 목표를 하나씩 달성하는 하루.</p>
+            <rect x="250" y="58" width="120" height="145" fill="#503429"/>
+            <rect x="258" y="66" width="104" height="119" fill="url(#screen)"/>
+            <path d="M258 157l18-25 14 13 17-37 18 25 18-16 19 20v48H258z" fill="#25281e"/>
+            <path d="M270 81h30M270 88h19" stroke="#d58198" stroke-width="2"/>
+            <path d="M296 139l12-13 9 7 15-22" fill="none" stroke="#a89c70" stroke-width="2"/>
+            <circle cx="332" cy="111" r="3" fill="#d58198"/>
+            <path d="M281 203h58l11 12h-80z" fill="#503429"/>
+            <text x="250" y="230" fill="#756b61" font-size="8" font-family="Arial">NEXT SCENE / ?</text>
+
+            <path d="M37 267h143v111H37z" fill="#fcfaf6" stroke="#503429"/>
+            <path d="M180 267h165v111H180z" fill="#ded8c9" stroke="#503429"/>
+            <path d="M180 267v111" stroke="#ae5369" stroke-width="2"/>
+            <text x="50" y="286" fill="#503429" font-size="8" font-family="Arial">WEEK / PLAN</text>
+            <path d="M50 298h115M50 316h115M50 334h115M50 352h115M70 298v68M105 298v68M140 298v68" stroke="#d5cec1"/>
+            <path d="M194 286h137M194 306h137M194 326h137M194 346h137" stroke="#b7ad9c"/>
+            <path d="M203 298l4 4 7-8M203 318l4 4 7-8M203 338l4 4 7-8" fill="none" stroke="#ae5369" stroke-width="1.8"/>
+            <g transform="rotate(26 359 321)">
+              <path d="M354 269h10v95h-10z" fill="#ae5369"/>
+              <path d="M354 364l5 15 5-15z" fill="#503429"/>
+              <path d="M354 279h10" stroke="#a89c70" stroke-width="3"/>
+            </g>
+            <text x="37" y="398" fill="#756b61" font-size="8" font-family="Arial">LISTEN / WATCH / PLAN</text>
+          </svg>
+        </div>
+        <p class="scene-caption">SOUND / STORY / SCHEDULE — 내가 좋아하는 세 가지</p>
+      </div>
+      <div class="motion-control">
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">움직임 멈추기</button>
+      </div>
+    </div>
   </section>
-</section>
 
-<section class="shell section" id="closing" aria-labelledby="closing-title">
-  <div class="closing-panel"><p class="eyebrow">A NOTE TO MYSELF</p><h2 id="closing-title">좋아하는 마음을 잃지 않는 것.</h2><p>앞으로 새로운 경험을 하면서 지금과는 또 다른 취향을 발견하게 될지도 몰라요. 지금 좋아하는 것들이 달라지거나 새로운 관심사가 생기는 과정도 즐겁게 받아들이고 싶어요. 좋아하는 것들로 일상을 채우며, 작은 즐거움을 오래 알아가는 사람이 되고 싶습니다.</p><p class="closing-line">Small things make my days special.</p></div>
-</section>
+  <section class="shell section" id="about" aria-labelledby="about-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ABOUT ME</p>
+        <h2 id="about-title">안녕하세요, 이수정입니다</h2>
+      </div>
+      <p class="section-note">목표를 향해 배우고 도전하며, 배운 것을 실제로 활용하고 싶어요.</p>
+    </div>
+
+    <div class="intro-panel">
+      <p class="intro-text">
+        안녕하세요. 가톨릭대학교 회계학과에 재학 중인 이수정입니다.
+        저는 목표를 세우고 이를 이루기 위해 꾸준히 노력하는 사람입니다.
+        현재 공인회계사를 목표로 회계, 세법, 경제학, 재무 등 다양한 전공 지식을 쌓고 있어요.
+        단순히 정답을 암기하기보다 개념의 원리와 근거를 정확하게 이해하는 것을 중요하게 생각합니다.
+        <br><br>
+        저의 강점은 높은 목표 의식과 끈기, 꼼꼼함입니다.
+        무엇이든 시작하면 만족할 만한 결과를 얻기 위해 노력하고,
+        부족한 부분을 발견하면 적극적으로 보완하고자 합니다.
+        때로는 스스로에게 높은 기준을 설정하기도 하지만,
+        이러한 성향이 저를 지속적으로 성장하게 만드는 원동력이라고 생각해요.
+        <br><br>
+        전공 공부 외에도 인공지능, 빅데이터, 데이터 시각화 등 다양한 분야에 관심을 가지고 있습니다.
+        빠르게 변화하는 경영 환경 속에서 회계 지식뿐만 아니라
+        디지털 기술을 활용할 수 있는 역량도 중요하다고 생각하기 때문이에요.
+        또한 아동센터와 노인복지센터 등에서 봉사활동에 참여하며
+        다양한 사람들과 소통하고 사회적 책임의 의미를 배우고 있습니다.
+        <br><br>
+        저는 좋은 성적을 얻거나 자격증을 취득하는 것에 그치지 않고,
+        배운 지식을 실제 상황에 적용할 수 있는 사람이 되고 싶습니다.
+        앞으로도 다양한 경험을 통해 시야를 넓히고,
+        전문성과 분석력, 책임감을 두루 갖춘 회계 전문가로 성장하는 것이 저의 목표입니다.
+      </p>
+    </div>
+
+    <div class="profile-tags" aria-label="나를 설명하는 세 가지">
+      <div class="profile-tag"><span>GOAL</span><strong>공인회계사</strong></div>
+      <div class="profile-tag"><span>STRENGTH</span><strong>끈기와 꼼꼼함</strong></div>
+      <div class="profile-tag"><span>INTEREST</span><strong>회계와 디지털 기술</strong></div>
+    </div>
+  </section>
+
+  <section class="shell section" id="likes" aria-labelledby="likes-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">THINGS I LOVE</p>
+        <h2 id="likes-title">내가 좋아하는 세 가지</h2>
+      </div>
+      <p class="section-note">리듬에 집중하고, 다음 이야기를 궁금해하고, 앞으로의 시간을 미리 정리해요.</p>
+    </div>
+
+    <div class="taste-grid">
+      <article class="taste-card">
+        <span class="taste-icon">01 / SOUND</span>
+        <h3>음악 듣기</h3>
+        <p>힙합의 리듬과 인디 음악의 섬세한 분위기를 오가며 들어요. 음악은 하루의 감정을 정리하고 제 리듬을 찾게 해줘요.</p>
+        <button class="detail-button" type="button" aria-expanded="false" aria-controls="detail-music">자세히 보기</button>
+        <div class="detail-panel" id="detail-music" hidden>
+          힙합은 리듬과 자유로운 표현이 인상적이고, 인디 음악은 편안하면서도 섬세한 분위기가 좋아요.
+          특히 빈지노의 「목요일 밤」과 「Smoking Dreams」을 즐겨 들어요.
+          음악을 들을 때는 멜로디뿐 아니라 가사와 곡 전체의 분위기에도 귀를 기울이는 편이에요.
+          같은 곡도 그날의 기분에 따라 다르게 다가오는 점이 매력적이에요.
+          음악을 듣는 시간은 복잡한 생각을 잠시 내려놓고 바쁜 하루 중 나만의 리듬을 찾는 순간이에요.
+        </div>
+      </article>
+
+      <article class="taste-card">
+        <span class="taste-icon">02 / STORY</span>
+        <h3>드라마 보기</h3>
+        <p>사건의 단서를 따라가며 긴장감이 쌓이고, 다음 전개를 궁금하게 만드는 범죄 스릴러에 몰입해요.</p>
+        <button class="detail-button" type="button" aria-expanded="false" aria-controls="detail-drama">자세히 보기</button>
+        <div class="detail-panel" id="detail-drama" hidden>
+          범죄 스릴러는 사건이 흥미진진하게 펼쳐지고, 다음에 무슨 일이 일어날지 궁금하게 만드는 힘이 있어요.
+          단서가 하나씩 등장할 때마다 앞 장면을 다시 떠올리며 흐름을 추측하는 것도 재미있어요.
+          이야기가 예상과 다르게 흘러가면 더 집중하게 되고,
+          사건이 어떻게 풀릴지 궁금해 다음 회차를 기다리게 돼요.
+          작품 속 긴장감과 몰입감이 제가 이 장르를 좋아하는 이유예요.
+        </div>
+      </article>
+
+      <article class="taste-card">
+        <span class="taste-icon">03 / PLAN</span>
+        <h3>계획 세우기</h3>
+        <p>시험은 3주 전부터 준비하고, 약속은 이틀 전부터 준비와 이동 순서를 그려봐요.</p>
+        <button class="detail-button" type="button" aria-expanded="false" aria-controls="detail-planning">자세히 보기</button>
+        <div class="detail-panel" id="detail-planning" hidden>
+          시험이 있으면 3주 전부터 남은 날짜와 공부할 범위를 살펴 계획을 세워요.
+          해야 할 일을 날짜별로 나누고, 하루씩 수행하면서 완료한 항목을 확인해요.
+          계획이 눈에 보이면 무엇부터 시작할지 분명해지고, 하나씩 끝낼 때마다 마음이 놓여요.
+          약속이 있을 때도 이틀 전부터 준비 시간과 이동 경로, 약속 전후의 순서를 미리 정해둬요.
+          며칠 뒤의 하루를 머릿속으로 그려보는 과정이 즐겁고 힐링이 돼요.
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="shell section record-section" id="records" aria-labelledby="records-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">MY TASTE COLLECTION</p>
+        <h2 id="records-title">좋아하는 작품을 모아두는 곳</h2>
+      </div>
+      <p class="section-note">좋아하는 것의 이름과 그 안에서 발견한 매력을 한곳에 정리했어요.</p>
+    </div>
+
+    <div class="collection-block">
+      <div class="collection-heading">
+        <p class="eyebrow">MY PLAYLIST</p>
+        <h3>나의 하루에 함께하는 음악</h3>
+      </div>
+      <div class="collection-grid">
+        <article class="collection-item">
+          <p class="record-label">BEENZINO · HIP-HOP</p>
+          <h4>「목요일 밤」</h4>
+          <p>편안하고 자연스러운 리듬이 매력적이라 여유롭게 음악을 즐기고 싶을 때 찾게 돼요.</p>
+        </article>
+        <article class="collection-item">
+          <p class="record-label">BEENZINO · HIP-HOP</p>
+          <h4>「Smoking Dreams」</h4>
+          <p>곡이 가진 독특한 분위기와 리듬에 집중하게 돼요. 들을 때마다 나만의 감상에 잠길 수 있어요.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="collection-block">
+      <div class="collection-heading">
+        <p class="eyebrow">MY WATCHLIST</p>
+        <h3>기억에 남는 이야기들</h3>
+      </div>
+      <div class="collection-grid">
+        <article class="collection-item">
+          <p class="record-label">CRIME THRILLER</p>
+          <h4>《비밀의 숲》</h4>
+          <p>복잡하게 얽힌 사건과 치밀한 이야기 구성을 따라가는 재미가 있어요.</p>
+        </article>
+        <article class="collection-item">
+          <p class="record-label">CRIME THRILLER</p>
+          <h4>《보이스》</h4>
+          <p>긴박한 상황과 예측하기 어려운 사건의 전개가 긴장감을 높여줘요.</p>
+        </article>
+        <article class="collection-item">
+          <p class="record-label">CRIME THRILLER</p>
+          <h4>《모범택시》</h4>
+          <p>사건을 하나씩 해결해 나가는 과정에서 통쾌함을 느낄 수 있어요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section" id="plan" aria-labelledby="plan-title">
+    <div class="plan-panel">
+      <span class="plan-icon" aria-hidden="true">03</span>
+      <div>
+        <p class="eyebrow" style="color:#dce7d9">MY PLANNING TIME</p>
+        <h2 id="plan-title">막연한 목표를 구체적인 하루로</h2>
+        <p>
+          중요한 일정이 생기면 결과에 도달하기까지 어떤 과정이 필요한지 먼저 생각해요.
+          시험을 준비할 때는 3주 전부터 공부 범위와 남은 기간을 확인하고,
+          하루 단위로 학습량을 나눠요.
+          약속이 있을 때도 이틀 전부터 준비 시간과 이동 경로, 약속 전후의 일정을 정리하며
+          하루의 흐름을 그려봐요.
+          이렇게 준비하면 예상하지 못한 상황에 대한 부담이 줄고 해야 할 일에 집중하기 쉬워져요.
+          계획은 앞으로의 시간을 편안하게 맞이하기 위한 준비예요.
+          계획을 세우는 과정 자체가 즐겁고 마음을 쉬게 해주는 힐링 시간이기도 해요.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="plan-subheading">HOW I PLAN — 나의 시험 준비 과정</h3>
+    <div class="planning-flow">
+      <article class="planning-step">
+        <span>D-21 / 시작</span>
+        <h3>전체 흐름 파악</h3>
+        <p>시험 일정과 과목별 범위를 확인하고 공부할 내용을 정리해요.</p>
+      </article>
+      <article class="planning-step">
+        <span>D-14 / 학습</span>
+        <h3>개념 정리하기</h3>
+        <p>과목별 핵심 내용을 정리하고 이해가 부족한 부분을 표시해요.</p>
+      </article>
+      <article class="planning-step">
+        <span>D-7 / 점검</span>
+        <h3>문제 풀이와 복습</h3>
+        <p>배운 내용을 문제에 적용하고 틀리거나 헷갈린 부분을 다시 봐요.</p>
+      </article>
+      <article class="planning-step">
+        <span>D-1 / 마무리</span>
+        <h3>핵심 내용 확인</h3>
+        <p>새로운 내용을 늘리기보다 정리해둔 개념을 차분히 점검해요.</p>
+      </article>
+    </div>
+
+    <section class="checklist" aria-labelledby="checklist-title">
+      <div class="checklist-head">
+        <div>
+          <p class="eyebrow">MY DAILY CHECKLIST</p>
+          <h3 id="checklist-title">오늘의 계획 <span class="check-count" id="checkCount" aria-live="polite">0 / 5 완료</span></h3>
+        </div>
+        <button class="reset-button" id="resetChecklist" type="button">초기화</button>
+      </div>
+      <ul class="checklist-items">
+        <li><label><input type="checkbox"><span>오늘 해야 할 일 정리하기</span></label></li>
+        <li><label><input type="checkbox"><span>중요한 일부터 우선순위 정하기</span></label></li>
+        <li><label><input type="checkbox"><span>계획한 공부 분량 수행하기</span></label></li>
+        <li><label><input type="checkbox"><span>완료한 항목 확인하기</span></label></li>
+        <li><label><input type="checkbox"><span>내일의 일정 미리 정리하기</span></label></li>
+      </ul>
+      <p class="section-note" style="margin-top:1rem">작은 목표를 하나씩 달성하는 하루.</p>
+    </section>
+  </section>
+
+  <section class="shell section" id="closing" aria-labelledby="closing-title">
+    <div class="closing-panel">
+      <p class="eyebrow">A NOTE TO MYSELF</p>
+      <h2 id="closing-title">좋아하는 마음을 잃지 않는 것.</h2>
+      <p>
+        앞으로 새로운 경험을 하면서 지금과는 또 다른 취향을 발견하게 될지도 몰라요.
+        지금 좋아하는 것들이 달라지거나 새로운 관심사가 생기는 과정도 즐겁게 받아들이고 싶어요.
+        좋아하는 것들로 일상을 채우며, 작은 즐거움을 오래 알아가는 사람이 되고 싶습니다.
+      </p>
+      <p class="closing-line">Small things make my days special.</p>
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer"><div class="shell footer-inner"><p>이수정 · 가톨릭대학교 회계학과</p><p>좋아하는 것들로 채운 페이지 <span class="tiny-heart">♥</span></p></div></footer>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <p>이수정 · 가톨릭대학교 회계학과</p>
+    <p>좋아하는 것들로 채운 페이지 <span class="tiny-heart" aria-hidden="true">♥</span></p>
+  </div>
+</footer>
 
 <script>
-document.querySelectorAll(".detail-button").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const panel=document.getElementById(button.getAttribute("aria-controls"));
-    const open=button.getAttribute("aria-expanded")!=="true";
-    button.setAttribute("aria-expanded",String(open));
-    button.textContent=open?"접기":"자세히 보기";
-    panel.hidden=!open;
+document.querySelectorAll(".detail-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const open = button.getAttribute("aria-expanded") !== "true";
+
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "접기" : "자세히 보기";
+    panel.hidden = !open;
   });
 });
 
-const checklistInputs=[...document.querySelectorAll('.checklist-items input[type="checkbox"]')];
-const checkCount=document.getElementById("checkCount");
-function updateChecklist(){
-  const complete=checklistInputs.filter(input=>input.checked).length;
-  checkCount.textContent=`${complete} / ${checklistInputs.length} 완료`;
+const checklistInputs = [
+  ...document.querySelectorAll('.checklist-items input[type="checkbox"]')
+];
+const checkCount = document.getElementById("checkCount");
+
+function updateChecklist() {
+  const complete = checklistInputs.filter((input) => input.checked).length;
+  checkCount.textContent = `${complete} / ${checklistInputs.length} 완료`;
 }
-checklistInputs.forEach(input=>input.addEventListener("change",updateChecklist));
-document.getElementById("resetChecklist").addEventListener("click",()=>{
-  checklistInputs.forEach(input=>input.checked=false);
+
+checklistInputs.forEach((input) => {
+  input.addEventListener("change", updateChecklist);
+});
+
+document.getElementById("resetChecklist").addEventListener("click", () => {
+  checklistInputs.forEach((input) => {
+    input.checked = false;
+  });
   updateChecklist();
 });
 
-const scene=document.getElementById("sceneMotion");
-const motionToggle=document.getElementById("motionToggle");
-const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-const touchMode=window.matchMedia("(pointer: coarse)");
-let manuallyPaused=false,frameId=0,pointerX=0,pointerY=0,currentX=0,currentY=0,currentRotate=0,scrollOffset=0;
+const scene = document.getElementById("sceneMotion");
+const motionToggle = document.getElementById("motionToggle");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const touchMode = window.matchMedia("(pointer: coarse)");
 
-function syncMotionState(){
-  const shouldAnimate=!manuallyPaused&&!reduceMotion.matches&&!document.hidden;
-  scene.classList.toggle("is-animating",shouldAnimate);
-  scene.classList.toggle("is-paused",!shouldAnimate);
-  motionToggle.textContent=manuallyPaused?"움직임 다시 켜기":"움직임 멈추기";
-  motionToggle.setAttribute("aria-pressed",String(manuallyPaused));
-  if(shouldAnimate&&!touchMode.matches&&!frameId) frameId=requestAnimationFrame(animateScene);
-  if(!shouldAnimate&&frameId){
+let manuallyPaused = false;
+let frameId = 0;
+let pointerX = 0;
+let pointerY = 0;
+let currentX = 0;
+let currentY = 0;
+let currentRotate = 0;
+let scrollOffset = 0;
+
+function syncMotionState() {
+  const shouldAnimate =
+    !manuallyPaused && !reduceMotion.matches && !document.hidden;
+
+  scene.classList.toggle("is-animating", shouldAnimate);
+  scene.classList.toggle("is-paused", !shouldAnimate);
+  motionToggle.textContent = manuallyPaused
+    ? "움직임 다시 켜기"
+    : "움직임 멈추기";
+  motionToggle.setAttribute("aria-pressed", String(manuallyPaused));
+
+  if (shouldAnimate && !touchMode.matches && !frameId) {
+    frameId = requestAnimationFrame(animateScene);
+  }
+
+  if (!shouldAnimate && frameId) {
     cancelAnimationFrame(frameId);
-    frameId=0;
-    scene.style.transform="";
+    frameId = 0;
+    scene.style.transform = "";
   }
 }
-function animateScene(){
-  if(manuallyPaused||reduceMotion.matches||document.hidden||touchMode.matches){frameId=0;return}
-  currentX+=(pointerX-currentX)*.045;
-  currentY+=(pointerY-currentY)*.045;
-  currentRotate+=(pointerX*.12-currentRotate)*.045;
-  const x=Math.max(-10,Math.min(10,currentX));
-  const y=Math.max(-8,Math.min(8,currentY-scrollOffset));
-  const rotate=Math.max(-4,Math.min(4,currentRotate));
-  scene.style.transform=`translate3d(${x}px,${y}px,0) rotate(${rotate}deg)`;
-  frameId=requestAnimationFrame(animateScene);
+
+function animateScene() {
+  if (
+    manuallyPaused ||
+    reduceMotion.matches ||
+    document.hidden ||
+    touchMode.matches
+  ) {
+    frameId = 0;
+    return;
+  }
+
+  currentX += (pointerX - currentX) * 0.045;
+  currentY += (pointerY - currentY) * 0.045;
+  currentRotate += (pointerX * 0.12 - currentRotate) * 0.045;
+
+  const x = Math.max(-10, Math.min(10, currentX));
+  const y = Math.max(-8, Math.min(8, currentY - scrollOffset));
+  const rotate = Math.max(-4, Math.min(4, currentRotate));
+
+  scene.style.transform =
+    `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg)`;
+
+  frameId = requestAnimationFrame(animateScene);
 }
-motionToggle.addEventListener("click",()=>{
-  manuallyPaused=!manuallyPaused;
+
+motionToggle.addEventListener("click", () => {
+  manuallyPaused = !manuallyPaused;
   syncMotionState();
 });
-window.addEventListener("pointermove",event=>{
-  if(touchMode.matches||manuallyPaused||reduceMotion.matches)return;
-  const rect=scene.getBoundingClientRect();
-  pointerX=((event.clientX-rect.left)/rect.width-.5)*18;
-  pointerY=((event.clientY-rect.top)/rect.height-.5)*14;
-},{passive:true});
-window.addEventListener("scroll",()=>{
-  const rect=scene.getBoundingClientRect();
-  const progress=Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(window.innerHeight+rect.height)));
-  scrollOffset=progress*20;
-},{passive:true});
-document.addEventListener("visibilitychange",syncMotionState);
-reduceMotion.addEventListener?.("change",syncMotionState);
-touchMode.addEventListener?.("change",syncMotionState);
+
+window.addEventListener("pointermove", (event) => {
+  if (touchMode.matches || manuallyPaused || reduceMotion.matches) return;
+
+  const rect = scene.getBoundingClientRect();
+  pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 18;
+  pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 14;
+}, { passive: true });
+
+window.addEventListener("scroll", () => {
+  const rect = scene.getBoundingClientRect();
+  const progress = Math.max(
+    0,
+    Math.min(
+      1,
+      (window.innerHeight - rect.top) /
+      (window.innerHeight + rect.height)
+    )
+  );
+  scrollOffset = progress * 20;
+}, { passive: true });
+
+document.addEventListener("visibilitychange", syncMotionState);
+reduceMotion.addEventListener?.("change", syncMotionState);
+touchMode.addEventListener?.("change", syncMotionState);
+
 syncMotionState();
 </script>
 </body>
